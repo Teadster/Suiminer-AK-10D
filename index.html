@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <title>Suiminer — Sleep & Dream Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Somnia home" data-page-link="tracker">
+      <span class="brand-mark">☾</span>
+      <span>SUIMINER</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page-link="tracker"><span class="nav-icon">◷</span> Sleep tracker</button>
+      <button class="nav-link" data-page-link="dreams"><span class="nav-icon">✧</span> Dreamer</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="live-dot"></span>
+      <span class="topbar-label">Khamit Almira</span>
+      <div class="avatar">🩵</div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page active" id="trackerPage">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">SLEEP OVERVIEW</p>
+          <h1>Good morning<span class="accent">...</span></h1>
+          <p class="subheading">A little insight into how you rested last night</p>
+        </div>
+        <div class="date-pill"><span>✦</span> <span id="todayDate">Today</span></div>
+      </div>
+
+      <div class="tracker-grid">
+        <article class="card score-card">
+          <div class="card-topline">
+            <div>
+              <p class="eyebrow">SLEEP SCORE</p>
+            </div>
+            <span class="tiny-icon">◒</span>
+          </div>
+          <div class="score-content">
+            <div class="score-ring" id="scoreRing" style="--score:0">
+              <div class="score-ring-inner">
+                <strong id="sleepScore">—</strong>
+                <span>/100</span>
+              </div>
+            </div>
+            <div class="score-copy">
+              <span class="status-chip" id="scoreStatus">No data yet</span>
+              <h3 id="scoreTitle">Your night, at a glance</h3>
+              <p id="scoreDescription">Need more info</p>
+            </div>
+          </div>
+          <div class="score-footnote">Not a medical measurement!</div>
+        </article>
+
+        <article class="card quick-card">
+          <div class="card-topline">
+            <div>
+              <p class="eyebrow">LAST NIGHT</p>
+              <h2>Sleep details</h2>
+            </div>
+            <span class="tiny-icon">✧</span>
+          </div>
+          <div class="metric-row">
+            <div class="metric-icon">◷</div>
+            <div class="metric-text"><span>Sleep duration</span><strong id="durationMetric">—</strong></div>
+            <span class="metric-note" id="durationNote">Need more info</span>
+          </div>
+          <div class="metric-row">
+            <div class="metric-icon">☾</div>
+            <div class="metric-text"><span>Bedtime</span><strong id="bedtimeMetric">—</strong></div>
+            <span class="metric-note">Your entry</span>
+          </div>
+          <div class="metric-row">
+            <div class="metric-icon">☀</div>
+            <div class="metric-text"><span>Wake-up</span><strong id="wakeMetric">—</strong></div>
+            <span class="metric-note">Your entry</span>
+          </div>
+          <button class="text-button" id="editSleepButton">＋ Add or update sleep details <span>→</span></button>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR ROUTINE</p><h2>Track your night</h2></div>
+        <span class="section-caption">Your entries stay on this device</span>
+      </div>
+
+      <div class="lower-grid">
+        <article class="card form-card">
+          <div class="card-heading">
+            <div><h3>Sleep check-in</h3><p>Tell us about your most recent night.</p></div>
+            <span class="heading-symbol">✦</span>
+          </div>
+          <form id="sleepForm">
+            <div class="form-grid">
+              <label class="field">
+                <span>Bedtime</span>
+                <input type="time" id="bedtime" value="23:00" required>
+              </label>
+              <label class="field">
+                <span>Wake-up time</span>
+                <input type="time" id="wakeTime" value="07:00" required>
+              </label>
+            </div>
+            <div class="field">
+              <div class="field-label-row"><label for="sleepQuality">How well did you sleep?</label><strong id="qualityValue">3 / 5</strong></div>
+              <input type="range" id="sleepQuality" min="1" max="5" value="3" class="range-input">
+              <div class="range-labels"><span>Poor</span><span>Excellent</span></div>
+            </div>
+            <div class="field">
+              <label for="morningMood">How did you feel after waking up?</label>
+              <select id="morningMood">
+                <option value="Refreshed">Refreshed</option>
+                <option value="Calm">Calm</option>
+                <option value="Okay" selected>Okay</option>
+                <option value="Tired">Tired</option>
+                <option value="Anxious">Anxious</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nightNote">Anything you want to remember? <span class="optional">Optional</span></label>
+              <textarea id="nightNote" rows="2" placeholder="For example: woke up once, went to bed later than usual..."></textarea>
+            </div>
+            <button class="primary-button full-button" type="submit">Save sleep entry <span>→</span></button>
+            <p class="form-message" id="sleepMessage" role="status"></p>
+          </form>
+        </article>
+
+        <article class="card history-card">
+          <div class="card-heading">
+            <div><h3>Sleep history</h3><p>Your latest recorded nights.</p></div>
+            <span class="history-period">RECENT</span>
+          </div>
+          <div class="history-chart" id="historyChart">
+            <div class="empty-chart"><span>✧</span><p>Your sleep history will appear here after you save an entry.</p></div>
+          </div>
+          <div class="chart-legend"><span><i></i> Hours slept</span><span id="averageSleep">Average: —</span></div>
+          <div class="history-list" id="historyList"></div>
+        </article>
+      </div>
+      <div class="disclaimer-line"><span>ⓘ</span> Suiminer helps you reflect on your habits. It does not diagnose sleep disorders or replace professional advice.</div>
+    </section>
+
+    <!-- PAGE 2: DREAM JOURNAL -->
+    <section class="page" id="dreamsPage">
+      <div class="page-heading dream-heading">
+        <div>
+          <p class="eyebrow">THE WORLD BEHIND YOUR SLEEP</p>
+          <h1>Your dreams<span class="accent">.</span></h1>
+          <p class="subheading">Capture what you remember. Explore the feelings and themes that may be connected.</p>
+        </div>
+        <div class="dream-count"><strong id="dreamCount">0</strong><span>dreams saved</span></div>
+      </div>
+
+      <div class="dream-layout">
+        <div class="dream-main-column">
+          <article class="card dream-editor">
+            <div class="card-heading">
+              <div><p class="eyebrow">DREAM JOURNAL</p><h2>What did you dream about?</h2><p>Write down anything you can remember, even small details.</p></div>
+              <span class="heading-symbol">✧</span>
+            </div>
+            <form id="dreamForm">
+              <div class="field">
+                <label for="dreamTitle">Dream title</label>
+                <input type="text" id="dreamTitle" maxlength="70" placeholder="Give your dream a name..." required>
+              </div>
+              <div class="field">
+                <label for="dreamText">Your dream</label>
+                <textarea id="dreamText" rows="7" placeholder="I remember being in a place..." required></textarea>
+                <div class="textarea-footer"><span>There is no right or wrong way to describe it.</span><span id="characterCount">0 / 2000</span></div>
+              </div>
+              <div class="field">
+                <span class="field-label">What emotions did you experience?</span>
+                <div class="emotion-options" id="emotionOptions">
+                  <button type="button" class="emotion-chip" data-emotion="Fear">◌ Fear</button>
+                  <button type="button" class="emotion-chip" data-emotion="Anxiety">〰 Anxiety</button>
+                  <button type="button" class="emotion-chip" data-emotion="Joy">✧ Joy</button>
+                  <button type="button" class="emotion-chip" data-emotion="Confusion">◇ Confusion</button>
+                  <button type="button" class="emotion-chip" data-emotion="Sadness">☁ Sadness</button>
+                  <button type="button" class="emotion-chip" data-emotion="Peace">☾ Peace</button>
+                  <button type="button" class="emotion-chip" data-emotion="Excitement">✦ Excitement</button>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="field"><span>Dream date</span><input type="date" id="dreamDate" required></label>
+                <label class="field"><span>How did you feel after waking?</span>
+                  <select id="dreamMorningMood">
+                    <option>Calm</option><option selected>Okay</option><option>Tired</option><option>Anxious</option><option>Confused</option><option>Happy</option>
+                  </select>
+                </label>
+              </div>
+              <div class="editor-actions">
+                <button class="secondary-button" type="button" id="clearDreamButton">Clear</button>
+                <button class="primary-button" type="submit">Save dream <span>→</span></button>
+              </div>
+              <p class="form-message" id="dreamMessage" role="status"></p>
+            </form>
+          </article>
+
+          <article class="card analysis-card" id="analysisCard">
+            <div class="analysis-header">
+              <div class="ai-orb">✧</div>
+              <div><p class="eyebrow">SUIMINER REFLECTION</p><h2>Explore your dream</h2><p>Thoughtful prompts, not definitive interpretations.</p></div>
+              <span class="demo-tag">DEMO MODE</span>
+            </div>
+            <div class="analysis-placeholder" id="analysisPlaceholder">
+              <div class="placeholder-stars">✦　✧　·</div>
+              <p>Save a dream, then choose <strong>Explore this dream</strong> to see possible themes and emotional connections.</p>
+            </div>
+            <div class="analysis-result hidden" id="analysisResult"></div>
+            <button class="primary-button full-button" id="analyzeButton" type="button" disabled>✧ Explore this dream</button>
+            <p class="analysis-note">The built-in demo uses simple text patterns, not a live AI model. Dreams do not have universal meanings; only you can decide what feels relevant.</p>
+          </article>
+        </div>
+
+        <aside class="dream-side-column">
+          <article class="card saved-dreams-card">
+            <div class="card-heading"><div><h3>Saved dreams</h3><p>Your personal dream archive.</p></div><span class="tiny-icon">▤</span></div>
+            <div id="dreamList" class="dream-list">
+              <div class="empty-dreams"><span>☾</span><p>Your saved dreams will appear here.</p></div>
+            </div>
+          </article>
+          <article class="card reflection-card">
+            <span class="reflection-icon">✧</span>
+            <p class="eyebrow">A GENTLE REMINDER</p>
+            <h3>A dream is an experience, not a prediction.</h3>
+            <p>Dreams can draw on memories, feelings and everyday experiences. A single dream cannot reveal a hidden fear or explain exactly what is happening in your life.</p>
+          </article>
+          <article class="card pattern-card">
+            <p class="eyebrow">YOUR JOURNAL</p>
+            <h3>Emotions you have recorded</h3>
+            <div id="emotionSummary" class="emotion-summary"><p>Add dream entries to see your emotion overview.</p></div>
+          </article>
+        </aside>
+      </div>
+      <div class="disclaimer-line"><span>ⓘ</span> Somnia offers optional reflection prompts, not psychological diagnoses or scientific dream interpretations.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#" data-page-link="tracker">☾ SOMNIA</a>
+    <span>Sleep mindfully. Reflect gently.</span>
+    <span>© <span id="year"></span> Suiminer</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
