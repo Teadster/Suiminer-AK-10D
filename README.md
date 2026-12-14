@@ -1,0 +1,1 @@
+# Suiminer-AK-10D
